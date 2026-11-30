@@ -1,9 +1,0 @@
-interface:
-  display_name: "Blender Anime Character Rig / 三渲二角色骨骼精修"
-  short_description: "Blender 4.x AI 3D 动漫角色（Tripo 41 骨等）的肩部/脖子/手腕形变修复、零抖动动捕重定向、配角换装防染眼白与 EEVEE Next 光影避坑实战手册"
-  default_prompt: "Use $blender-anime-character-rig to diagnose and fix my Blender 3D anime character rigging, skinning deformation, mocap retargeting, or EEVEE Next shadow/lighting issues — always inspect vertex weights and bone coordinates read-only first, protect master .blend files, and verify with before/after pose stress-test sheets."
-  examples:
-    - "我这个 Tripo 导出的动漫人物一举手肩膀就凹陷消失了，帮我排查一下是锁骨还是权重问题"
-    - "帮我把 Mixamo / RGB MoCap 的 FBX 动作重定向到 41 骨三渲二角色，顺便修一下踮脚和手腕外翻"
-    - "给主角底模批量换色裂变几个配角，注意别把眼白染黑、发冠要绑头骨"
-    - "我的 EEVEE Next 镜头里角色脚下没影子，而且发光能量球在地上投了一大块黑影，怎么修"
