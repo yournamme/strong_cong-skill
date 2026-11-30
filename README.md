@@ -13,6 +13,7 @@
 | [planning-with-doc](./planning-with-doc) | 用一份 `开发任务拆解.md` 串起方案讨论、任务拆解、执行追踪和变更记录，适合多轮 AI 协同开发项目。 | [查看 Skill](https://github.com/yournamme/strong_cong-skill/tree/main/planning-with-doc) |
 | [dev-idea-selector](./dev-idea-selector) | 开发副业选题路由：从 Obsidian 全库（钱/知识/健康/时间/内容生产）按实用价值筛出 3-5 个开发候选，你拍板后交给 vibe_coding 去开发。 | [查看 Skill](https://github.com/yournamme/strong_cong-skill/tree/main/dev-idea-selector) |
 | [article-to-video](./article-to-video) | 图文转视频：把一篇公众号文章自动转成短视频制作四件套（口播稿、UI卡片、分镜+生图提示词、拍摄包）。 | [查看 Skill](https://github.com/yournamme/strong_cong-skill/tree/main/article-to-video) |
+| [blender-anime-character-rig](./blender-anime-character-rig) | Blender 4.x 三渲二 AI 3D 动漫角色（Tripo 41 骨等）的肩/颈/腕形变修复、零抖动动捕重定向、配角换装防染眼白与 EEVEE Next 光影避坑手册。 | [查看 Skill](https://github.com/yournamme/strong_cong-skill/tree/main/blender-anime-character-rig) |
 
 ## eda-pcb-coach
 
@@ -197,6 +198,32 @@
 用 $article-to-video 把这篇笔记变成口播稿和分镜。
 ```
 
+## blender-anime-character-rig
+
+`blender-anime-character-rig` 是面向 Blender 4.x 三渲二（3-to-2）动漫动画制作的**AI 3D 人物骨骼与动画精修 Skill**。它把在真实长片制片中反复踩过的坑（Tripo 41 骨自动绑骨角色抬手肩膀塌陷消失、开保体积高举胸口鼓气囊、举手扯飞裙摆、长颈鹿脖子、手腕 150° 反折、动捕重定向慢到 10 分钟或 180° 翻转、配角换色把眼白染黑、EEVEE Next 角色没地面影子或发光球投出大黑影）全部沉淀成可复用排错流程与脚本。
+
+### 它能做什么？
+
+- 按“先只读体检（量骨骼坐标与顶点组包围盒）→ 底模精修 → 动作/重定向加固 → 45°/90°/135°/155° 极限姿态压力测试 → 实景同帧对比验收”5 步闭环修角色，严禁直接覆盖定稿母版。
+- 根治 AI 自动绑骨角色“抬手肩膀消失”：结合**肩肱节律锁骨跟抬（Clavicle）**、局部羽化 `Corrective Smooth`、受控权重平滑以及胸肋/裙摆跨区脏权重剥离，保证头脸与形态键零变形。
+- 提供可直接复用的 Blender Python 肩部精修模块 `scripts/fix_tripo_shoulder.py`。
+- 总结 Mixamo / Bandai / LAFAN1 / RGB MoCap 零抖动四元数重定向规范、**`TmpRetarget` 空场景百倍加速技巧**（5~10 分钟降到 2~4 秒）、站立防踮脚与均值姿态阻尼参数。
+- 覆盖配角换装裂变防染眼白（强制排除脸部 UV 遮罩）、头饰绑 `Head` 骨、12fps 二次元拍二口型、1.0× 原速配音对轨，以及 EEVEE Next 阴影层与真发光特效避坑。
+
+### 如何使用
+
+安装后，可以直接对 Agent 说：
+
+```text
+请使用 blender-anime-character-rig，帮我只读体检一下这个 Tripo 41 骨动漫人物，排查为什么抬手肩膀会塌陷、高举时裙摆会跟着飞，然后给出不破坏原母版的精修与对比测试方案。
+```
+
+如果工具支持 `$skill-name` 语法，也可以写：
+
+```text
+用 $blender-anime-character-rig 帮我把 Mixamo 或 RGB MoCap 导出的 FBX 动作无抖动重定向到 41 骨三渲二角色，并检查落地阴影和手腕朝向。
+```
+
 ## 安装方式
 
 ### 方式一：让 Agent 自动安装
@@ -276,6 +303,16 @@ strong_cong-skill/
 │       └── selection-pool-template.md
 ├── article-to-video/
 │   └── SKILL.md
+├── blender-anime-character-rig/
+│   ├── SKILL.md
+│   ├── agents/
+│   │   └── openai.yaml
+│   ├── references/
+│   │   ├── rigging-and-deformation-fixes.md
+│   │   ├── retargeting-and-mocap.md
+│   │   └── shading-reskin-and-qa.md
+│   └── scripts/
+│       └── fix_tripo_shoulder.py
 ├── LICENSE
 └── README.md
 ```
